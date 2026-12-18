@@ -1,0 +1,591 @@
+
+/* =====================================
+   19 000 KM, ALE POŘÁD BLÍZKO
+   ZIMNÍ POHÁDKA – MODRÁ + BÍLÁ
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --night: #17243A;
+    --navy: #263653;
+    --blue: #718FD2;
+    --lavender: #AEBFF0;
+    --ice: #E7EDFA;
+    --white: #FFFFFF;
+    --silver: #D8DDE8;
+
+    --text: #263653;
+    --text-light: #F7F9FF;
+
+    --glow: rgba(174, 191, 240, 0.45);
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 10%, #405D91 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, #344B78 0%, transparent 40%),
+        radial-gradient(circle at 10% 85%, #293B60 0%, transparent 40%),
+        linear-gradient(145deg, #101A2D, #1B2B49, #17243A);
+    background-color: var(--night);
+    background-attachment: fixed;
+    color: var(--text-light);
+    font-family: Georgia, "Times New Roman", serif;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 32px, 760px);
+    min-height: 100vh;
+    margin: auto;
+    padding: 45px 0 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* SPOLEČNÉ PRVKY */
+
+.eyebrow {
+    color: var(--lavender);
+    text-shadow: 0 0 18px var(--glow);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 78px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: var(--lavender);
+    text-shadow: 0 0 25px var(--glow);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ÚVODNÍ OBÁLKA */
+
+.envelope-screen {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    animation: envelopeAppear 1.5s ease both;
+}
+
+.envelope-title {
+    color: var(--white);
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: 400;
+    margin: 20px 0;
+    text-shadow: 0 0 30px var(--glow);
+}
+
+.envelope-subtitle {
+    color: var(--ice);
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    margin-bottom: 35px;
+    max-width: 440px;
+}
+
+/* OBÁLKA */
+
+.envelope-button {
+    background: none;
+    border: none;
+    color: var(--lavender);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.envelope {
+    position: relative;
+    display: block;
+    width: 220px;
+    height: 145px;
+    background: linear-gradient(145deg, #AEBFF0, #718FD2);
+    border: 2px solid var(--ice);
+    border-radius: 6px;
+    box-shadow:
+        0 15px 50px #00000088,
+        0 0 25px #718FD266,
+        0 0 55px var(--glow);
+    perspective: 600px;
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.envelope-letter {
+    position: absolute;
+    left: 20px;
+    bottom: 10px;
+    width: 176px;
+    height: 115px;
+    background: var(--white);
+    border-radius: 3px;
+    z-index: 1;
+    transition: transform 1s ease;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #DCE5FF, #8FA8E6);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 4;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #91A9E8, #526FAF);
+    clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 57px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #FFFFFF;
+    font-size: 25px;
+    text-shadow: 0 0 15px #FFFFFF;
+    z-index: 5;
+}
+
+.envelope-button:hover .envelope {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow:
+        0 20px 60px #00000099,
+        0 0 40px var(--glow);
+}
+
+.envelope-button.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-button.opened .envelope-letter {
+    transform: translateY(-75px);
+}
+
+.envelope-hint {
+    color: var(--lavender);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-top: 25px;
+    opacity: .9;
+}
+
+/* HLAVNÍ OBSAH */
+
+.hero,
+.letter-section,
+.voucher-section {
+    text-align: center;
+    animation: elegantAppear 1.5s ease both;
+}
+
+.intro {
+    color: var(--ice);
+    font-family: Arial, sans-serif;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.divider {
+    color: var(--lavender);
+    text-shadow: 0 0 20px var(--glow);
+    margin: 35px 0;
+    font-size: 22px;
+}
+
+.small-text {
+    color: var(--ice);
+    font-size: 23px;
+    margin-bottom: 28px;
+}
+
+/* TLAČÍTKA */
+
+.gift-button,
+.continue-button {
+    border: 1px solid var(--ice);
+    background: linear-gradient(135deg, #829DE0, #526FAF);
+    color: #FFFFFF;
+    padding: 17px 30px;
+    border-radius: 50px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #718FD244;
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.gift-button:hover,
+.continue-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px var(--glow), 0 0 45px #718FD266;
+}
+
+.gift-icon {
+    margin-right: 10px;
+}
+
+.hint {
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--lavender);
+}
+
+/* DOPIS */
+
+.letter-section {
+    max-width: 650px;
+    margin: auto;
+}
+
+.letter-paper {
+    position: relative;
+    background: linear-gradient(145deg, #FFFFFF, #E7EDFA);
+    color: var(--navy);
+    padding: clamp(25px, 7vw, 55px);
+    text-align: left;
+    border: 2px solid #C4D2F2;
+    border-radius: 5px;
+    box-shadow:
+        0 20px 70px #00000088,
+        0 0 30px var(--glow);
+}
+
+.letter-paper::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #B6C5E5;
+    pointer-events: none;
+}
+
+.letter-date {
+    text-align: right;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #7183A5;
+    margin-bottom: 30px;
+}
+
+.letter-paper h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #526FAF;
+    font-weight: 400;
+}
+
+.letter-paper > p:not(.letter-date):not(.signature):not(.signature-name) {
+    font-size: 20px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.letter-paper .signature {
+    color: #718FD2;
+    margin-top: 35px;
+    font-size: 30px;
+}
+
+.letter-paper .signature-name {
+    color: var(--navy);
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.continue-button {
+    margin-top: 35px;
+}
+
+/* POUKAZ */
+
+.voucher-section {
+    max-width: 650px;
+    margin: auto;
+}
+
+.voucher {
+    background: linear-gradient(145deg, #FFFFFF, #E7EDFA);
+    color: var(--navy);
+    padding: clamp(25px, 7vw, 55px);
+    border: 2px solid #C4D2F2;
+    outline: 1px solid var(--ice);
+    outline-offset: 7px;
+    box-shadow:
+        0 20px 70px #00000077,
+        0 0 30px var(--glow);
+}
+
+.voucher-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #526FAF;
+}
+
+.voucher-top p {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.voucher h2 {
+    color: var(--navy);
+    font-size: clamp(36px, 7vw, 55px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 35px 0;
+}
+
+.voucher h2 em {
+    color: #718FD2;
+    font-size: 1.15em;
+    font-weight: 400;
+}
+
+.voucher-decoration {
+    color: #718FD2;
+    letter-spacing: 10px;
+    margin-bottom: 30px;
+}
+
+.voucher-description {
+    color: #34425B;
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.voucher-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 25px;
+    border-top: 1px solid #C9D4EA;
+    border-bottom: 1px solid #C9D4EA;
+    padding: 25px 0;
+    margin-top: 35px;
+}
+
+.voucher-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.voucher-details span {
+    color: #718FD2;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.voucher-details strong {
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.voucher-bottom {
+    color: #718FD2;
+    font-size: 25px;
+    margin-top: 30px;
+}
+
+.final-message {
+    color: var(--ice);
+    font-size: 25px;
+    line-height: 1.6;
+    margin: 35px 0;
+}
+
+.restart-button {
+    background: transparent;
+    border: none;
+    color: var(--lavender);
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* PATIČKA */
+
+footer {
+    text-align: center;
+    color: #B5C5E8;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 65px;
+}
+
+/* SNĚHOVÉ VLOČKY */
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.flake {
+    position: absolute;
+    top: -30px;
+    color: #FFFFFF;
+    opacity: .8;
+    text-shadow:
+        0 0 5px #FFFFFF,
+        0 0 12px #AEBFF0;
+    animation: snowfall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .8;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translate3d(35px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ANIMACE */
+
+@keyframes elegantAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes envelopeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILNÍ ZAŘÍZENÍ */
+
+@media (max-width: 480px) {
+    .container {
+        padding-top: 45px;
+    }
+
+    .letter-paper > p:not(.letter-date):not(.signature):not(.signature-name) {
+        font-size: 18px;
+    }
+
+    .voucher-top p {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+}
+
+/* OMEZENÍ POHYBU PRO CITLIVÉ UŽIVATELE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* KVĚTINOVÁ DEKORACE */
+
+.flower-decoration {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 15px;
+    animation: flowerFloat 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(174, 191, 240, .45));
+}
+
+.flower-decoration svg {
+    width: 85px;
+    height: 135px;
+    overflow: visible;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+}

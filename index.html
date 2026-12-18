@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b35">
+    <title>Pro někoho výjimečného ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+
+<body>
+
+    <div class="snow" id="snow"></div>
+
+    <main class="container">
+
+        <!-- PRVNÍ OBRAZOVKA S OBÁLKOU -->
+
+<section class="envelope-screen" id="envelopeScreen">
+
+<div class="flower-decoration" aria-hidden="true">
+    <svg viewBox="0 0 120 190" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 180 Q53 120 61 35"
+              fill="none" stroke="#AEBFF0"
+              stroke-width="3" stroke-linecap="round"/>
+
+        <path d="M57 145 Q25 125 15 145 Q35 155 57 145"
+              fill="#718FD2" opacity=".8"/>
+
+        <path d="M61 125 Q90 105 105 125 Q83 137 61 125"
+              fill="#AEBFF0"/>
+
+        <g fill="#AEBFF0" stroke="#FFFFFF" stroke-width="1">
+            <ellipse cx="60" cy="35" rx="8" ry="15"/>
+            <ellipse cx="48" cy="48" rx="9" ry="13" transform="rotate(-35 48 48)"/>
+            <ellipse cx="72" cy="48" rx="9" ry="13" transform="rotate(35 72 48)"/>
+            <ellipse cx="43" cy="68" rx="10" ry="14" transform="rotate(-45 43 68)"/>
+            <ellipse cx="77" cy="68" rx="10" ry="14" transform="rotate(45 77 68)"/>
+            <ellipse cx="40" cy="91" rx="11" ry="14" transform="rotate(-35 40 91)"/>
+            <ellipse cx="80" cy="91" rx="11" ry="14" transform="rotate(35 80 91)"/>
+            <ellipse cx="47" cy="113" rx="10" ry="13" transform="rotate(-25 47 113)"/>
+            <ellipse cx="73" cy="113" rx="10" ry="13" transform="rotate(25 73 113)"/>
+        </g>
+
+        <g fill="#FFFFFF" opacity=".9">
+            <circle cx="60" cy="35" r="3"/>
+            <circle cx="48" cy="48" r="2.5"/>
+            <circle cx="72" cy="48" r="2.5"/>
+            <circle cx="43" cy="68" r="2.5"/>
+            <circle cx="77" cy="68" r="2.5"/>
+        </g>
+    </svg>
+</div>
+
+
+
+    <!-- Levý vánoční stromeček -->
+    <div class="christmas-tree tree-left" aria-hidden="true">
+        <svg viewBox="0 0 100 150">
+            <path d="M50 8 L25 48 H38 L16 75 H35 L8 105 H92 L65 75 H84 L62 48 H75 Z"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linejoin="round"/>
+            <path d="M50 105 V137" fill="none"
+                  stroke="currentColor" stroke-width="3"/>
+            <path d="M50 8 L50 137" fill="none"
+                  stroke="currentColor" stroke-width="0.7" opacity=".35"/>
+            <circle cx="50" cy="27" r="3" fill="currentColor"/>
+            <circle cx="32" cy="63" r="2.5" fill="currentColor"/>
+            <circle cx="68" cy="63" r="2.5" fill="currentColor"/>
+            <circle cx="27" cy="91" r="2.5" fill="currentColor"/>
+            <circle cx="73" cy="91" r="2.5" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <!-- Pravý vánoční stromeček -->
+    <div class="christmas-tree tree-right" aria-hidden="true">
+        <svg viewBox="0 0 100 150">
+            <path d="M50 8 L25 48 H38 L16 75 H35 L8 105 H92 L65 75 H84 L62 48 H75 Z"
+                  fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linejoin="round"/>
+            <path d="M50 105 V137" fill="none"
+                  stroke="currentColor" stroke-width="3"/>
+            <circle cx="50" cy="27" r="3" fill="currentColor"/>
+            <circle cx="32" cy="63" r="2.5" fill="currentColor"/>
+            <circle cx="68" cy="63" r="2.5" fill="currentColor"/>
+            <circle cx="27" cy="91" r="2.5" fill="currentColor"/>
+            <circle cx="73" cy="91" r="2.5" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <p class="eyebrow">MALÉ VÁNOČNÍ PŘEKVAPENÍ</p>
+
+    <h1 class="envelope-title">
+        Něco pro tebe...
+    </h1>
+
+    <p class="envelope-subtitle">
+        I přes těch 19 000 km jsem ti chtěl něco poslat.
+    </p>
+
+    <button class="envelope-button" id="openEnvelope">
+        <span class="envelope">
+            <span class="envelope-letter"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="envelope-heart">♥</span>
+        </span>
+        <span>Otevřít obálku</span>
+    </button>
+
+    <p class="envelope-hint">Psst... je to jen pro tebe</p>
+
+</section>
+
+
+</section>
+
+        <!-- ÚVODNÍ OBRAZOVKA -->
+
+       <section class="hero hidden" id="hero">
+
+            <p class="eyebrow">VÁNOCE 2026</p>
+
+            <h1>
+                Pro malého, roztomilého, potetovaného srače
+                
+                
+            </h1>
+
+            <p class="intro">
+                Vím, že vánoce moc nemusíš ale jsi moje holka na dálku<br>
+                a ja naše první vánoce nemůžu nechat bez překvapení
+            </p>
+
+            <div class="divider">
+                <span>✦</span>
+            </div>
+
+            <p class="small-text">
+                takže jsem něco malého nachystal
+            </p>
+
+            <button class="gift-button" id="openGift">
+                <span class="gift-icon">🎁</span>
+                <span>Otevřít překvapení</span>
+            </button>
+
+            <p class="hint">Klikej na to Jano, neboj se</p>
+
+        </section>
+
+
+        <!-- OSOBNÍ DOPIS -->
+
+        <section class="letter-section hidden" id="letter">
+
+            <p class="eyebrow">MALÉ VÁNOČNÍ PŘEKVAPENÍ</p>
+
+            <div class="letter-paper">
+
+                <p class="letter-date">Vánoce 2026</p>
+
+                <h2>Milá Janičko,</h2>
+
+                <p>
+                  Jelikož slavíš vánoce skoro 19 000km od svých blízkych lidí
+                  tak mě napadlo ti aspoň udělat vánoční přání a trošku
+                  ti ty Vánoce připomenout, když na zélandu ten vanoční
+                  vibe moc není. Vím oba je moc nemáme v lásce.
+                  Každopádně malé vanoční přání ještě nikoho nezabilo.
+                  Takže Janičko chtěl bych ti popřát krásné prožití
+                  vánočních svátku. Užij si je v klidu a míru. 
+                  Rozdejte si s kikou dárky, zazpívejte koledy
+                  a udělejte z toho zažítek, na který nezapomenete.
+                  Snad dostaneš tu čelovku co sis tak přála v té jeskyni.
+                  Janičko nezapomeň, ikdyž jsi přes půlku světa daleko
+                  furt jsou tu lidi co by tě ted viděli nejradši 
+                  smát se a uživat si tento moment. A ja jsem mezi nima.
+            
+            
+                     
+
+                
+
+                     
+                      
+                     
+                    
+                     
+                     
+                     
+                     
+                     
+
+                
+                     
+                     
+                    
+                
+                
+                    
+                    
+                     
+                     
+
+                     
+                    
+                    
+                </p>
+
+                <p>
+                    
+                    
+                    
+                
+                </p>
+
+                <p>
+               Protože je Janička velký vyšetřoval a hrozí lidem
+               pod pohružkou násílim. Tak mi nevyšel plán A a ted 
+               improvizuju, proto máš na další stránce malé překvapení.
+
+               
+               
+         
+    
+                    
+                    
+                    
+                </p>
+
+                <p>
+                Takže ještě jednou Šťasné a veselé Vánoce 
+                <br><br>
+                Ps. kupte si vanoční dobrůtky a hrozně se přežerte.
+                </p>
+                
+
+                <p class="signature">
+                    S láskou ❤️
+                </p>
+
+                <p class="signature-name">
+                    Tvuj velevážený Kalman
+                </p>
+
+            </div>
+
+            <button class="continue-button" id="showVoucher">
+                Mám pro tebe ještě něco ✨
+            </button>
+
+        </section>
+
+
+        <!-- DÁRKOVÝ POUKAZ -->
+
+        <section class="voucher-section hidden" id="voucher">
+
+            <p class="eyebrow">TVŮJ VÁNOČNÍ DÁREK</p>
+
+            <div class="voucher">
+
+                <div class="voucher-top">
+                    <span>♥</span>
+                    <p>SPECIÁLNÍ DÁRKOVÝ POUKAZ</p>
+                    <span>♥</span>
+                </div>
+
+                <h2>Poukaz na zažítek <br><em>Na den plny srandy, fuckupu a alkoholu</em></h2>
+
+                <div class="voucher-decoration">✦ ✧ ✦</div>
+
+                
+<p class="voucher-description">
+    <strong>1. varianta – Matějská pouť 🎡</strong><br>
+    Neomezené dobrůtky,<br>
+    vystřelení růže nebo plyšáka,<br>
+    jednou tě nechám vyhrát na boxerovi,<br>
+    nezničím tě v autodromu až tak moc,<br>
+    kolotoče, u kterých se poblijeme,<br>
+    a já ti budu držet vlasy.<br>
+    Pivka jsou samozřejmostí.
+</p>
+
+<p class="voucher-description">
+    <strong>2. varianta – Výšlap na horu 🏔️</strong><br>
+    Výšlap na tebou nebo námi vybranou horu,<br>
+    osobní nosič batožiny,<br>
+    zásoby dobrůtek a kávy,<br>
+    osobní posluchač pičování na to, jak to stojí za piču.<br>
+    Pivka jsou samozřejmostí.
+</p>
+
+                    
+                    
+                </p>
+
+                <div class="voucher-details">
+                    <div>
+                        <span>PLATNOST</span>
+                        <strong>Bez časového omezení</strong>
+                    </div>
+
+                    <div>
+                        <span>DATUM</span>
+                        <strong>Vybereme společně</strong>
+                    </div>
+                </div>
+
+                <div class="voucher-bottom">
+                 Vibírej moudře Jano 
+                </div>
+
+            </div>
+
+            <p class="final-message">
+                
+                
+                
+            </p>
+
+            <button class="restart-button" id="restart">
+                Přečíst si to znovu
+            </button>
+
+        </section>
+
+
+        <footer>
+            
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+
+<script>
+
+</body>
+</html>
